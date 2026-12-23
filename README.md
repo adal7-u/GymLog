@@ -1,6 +1,8 @@
 
 # GymLog
 
+[![GymLog Tests](https://github.com/adal7-u/GymLog/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/adal7-u/GymLog/actions/workflows/tests.yml)
+
 GymLog is a Python-based workout tracking application that allows users to record workouts, monitor training volume, track personal records and visualise strength progression over time.
 
 The project originally started as a command-line application using JSON storage before evolving into a Flask web application backed by a SQLite database.
@@ -111,3 +113,15 @@ Progress charts require an internet connection to load Chart.js. Personal record
 - Advanced training analytics
 - Workout routines and goal tracking
 - Production deployment
+
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Workout History
+![Workout History](screenshots/workouts.png)
+
+### Exercise Progress
+![Exercise Progress](screenshots/progress.png)
+
