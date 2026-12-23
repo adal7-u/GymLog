@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    
+<h1>GymLog Dashboard</h1>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h2>Total Workouts</h2>
+        <p>{{ total_workouts }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>Total Training Volume</h2>
+        <p>{{ "{:,.0f}".format(total_volume) }} kg</p>
+    </div>
+</div>
+
+<section class="personal-records">
+    <h2>Personal Records</h2>
+    <p>Your heaviest recorded weight for each exercise</p>
+
+    {% if personal_records %}
+        <div class="records-grid">
+            {% for record in personal_records %}
+                <div class="record-card">
+                    <h3>{{ record['exercise'] | title }}</h3>
+                
+                    <p class="record-weight">
+                        {{ record['max_weight'] | round(2) }} kg
+                    </p>
+
+                    <span>Personal Best</span>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No personal records yet. Add a workout to get started!</p>
+    {% endif %}
+</section>
+
+{% endblock %}

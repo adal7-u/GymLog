@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+<h1>Exercise Progress</h1>
+<p>Track your strength progression over time.</p>
+
+{% if exercises %}
+
+    <form method="GET" action="{{ url_for('progress') }}">
+        <label for="exercise">Select Exercise:</label>
+
+        <select name="exercise" id="exercise">
+            {% for exercise in exercises %}
+                <option value="{{ exercise }}"
+                    {% if exercise == selected_exercise %}selected{% endif %}>
+                    {{ exercise | title }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">View Progress</button>
+    </form>
+
+    {% if progress_data %}
+    <div class="chart-container">
+        <canvas id="progressChart"></canvas>
+    </div>
+    <script id="progressData" type="application/json">
+        {{ progress_data | tojson }}
+    </script>
+    
+    <script src="{{ url_for('static', filename='progress.js') }}"></script>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Maximum Weight (kg)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in progress_data %}
+                    <tr>
+                        <td>{{ record['date'] }}</td>
+                        <td>{{ record['max_weight'] }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No progress data found for this exercise.</p>
+    {% endif %}
+{% else %}
+    <p>No exercises recorded yet. Add a workout to get started!</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Add New Workout</h1>
+
+<form method="POST" action ="{{ url_for('add_workout')}}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Exercise:</label>
+        <input type="text" name="exercise">
+
+        <label>Category:</label>
+        <input type="text" name="category">
+
+        <label>Weight (kg):</label>
+        <input type="number" name="weight" step="0.1">
+
+        <label>Sets:</label>
+        <input type="number" name ="sets">
+
+        <label>Reps:</label>
+        <input type="number" name="reps">
+
+        <button type="submit">Add workout</button>
+    </form>
+
+{% endblock %}
+
